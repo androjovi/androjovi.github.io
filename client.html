@@ -230,36 +230,27 @@
 
 <script>
 (function(){
-  var c=document.getElementById('net'), x=c.getContext('2d'), pts=[], W, H, run=false, raf=0, t;
+  var c=document.getElementById('net'), x=c.getContext('2d'), pts=[], W, H;
   var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var MAX=130, MAX2=MAX*MAX;
   function size(){
     W=c.width=c.offsetWidth; H=c.height=c.offsetHeight;
-    // fewer dots on small screens: links are O(n^2)
-    var n=Math.min(W<640?28:70, Math.round(W*H/18000)); pts=[];
+    var n=Math.min(90, Math.round(W*H/16000)); pts=[];
     for(var i=0;i<n;i++) pts.push({x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.4, vy:(Math.random()-.5)*.4});
   }
   function draw(){
     x.clearRect(0,0,W,H);
-    x.lineWidth=1; x.strokeStyle='#45C9B0';
     for(var i=0;i<pts.length;i++){
       var p=pts[i];
       if(!still){ p.x+=p.vx; p.y+=p.vy; if(p.x<0||p.x>W) p.vx*=-1; if(p.y<0||p.y>H) p.vy*=-1; }
       for(var j=i+1;j<pts.length;j++){
-        var q=pts[j], dx=p.x-q.x, dy=p.y-q.y, d2=dx*dx+dy*dy;
-        if(d2<MAX2){ x.globalAlpha=(1-Math.sqrt(d2)/MAX)*.5; x.beginPath(); x.moveTo(p.x,p.y); x.lineTo(q.x,q.y); x.stroke(); }
+        var q=pts[j], d=Math.hypot(p.x-q.x, p.y-q.y);
+        if(d<130){ x.strokeStyle='rgba(69,201,176,'+(1-d/130)*.5+')'; x.lineWidth=1; x.beginPath(); x.moveTo(p.x,p.y); x.lineTo(q.x,q.y); x.stroke(); }
       }
+      x.fillStyle='rgba(232,163,61,.9)'; x.beginPath(); x.arc(p.x,p.y,2,0,7); x.fill();
     }
-    x.globalAlpha=.9; x.fillStyle='#E8A33D';
-    for(var k=0;k<pts.length;k++){ x.fillRect(pts[k].x-1.5, pts[k].y-1.5, 3, 3); }
-    if(run && !still) raf=requestAnimationFrame(draw);
+    if(!still) requestAnimationFrame(draw);
   }
-  function start(){ if(!run){ run=true; draw(); } }
-  function stop(){ run=false; cancelAnimationFrame(raf); }
-  // only animate while the hero is on screen and the tab is visible
-  new IntersectionObserver(function(e){ e[0].isIntersecting && !document.hidden ? start() : stop(); }).observe(c);
-  document.addEventListener('visibilitychange', function(){ document.hidden ? stop() : start(); });
-  addEventListener('resize', function(){ clearTimeout(t); t=setTimeout(function(){ size(); if(!run) draw(); }, 200); });
+  addEventListener('resize', function(){ size(); if(still) draw(); });
   size(); draw();
 })();
 </script>
