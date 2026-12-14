@@ -70,6 +70,15 @@
     color:var(--accent); background:var(--accent-soft); border:1px solid var(--accent-dim); transition:color .3s, background .3s; }
   .svc:hover .svc-icon{ color:var(--online); background:var(--online-soft); }
   @media (max-width:720px){ .navbar{ backdrop-filter:none; -webkit-backdrop-filter:none; background:rgba(9,13,22,.95); } }
+  .rating{ display:flex; align-items:center; gap:18px; margin-bottom:28px; flex-wrap:wrap; }
+  .rating b{ font-family:var(--font-display); font-size:2.6rem; color:var(--accent); line-height:1; }
+  .rating span{ color:var(--text-dim); font-size:.92rem; }
+  .stars{ color:var(--accent); letter-spacing:2px; }
+  .testi-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  @media (max-width:820px){ .testi-grid{ grid-template-columns:1fr; } }
+  .testi{ background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:22px; margin:0; }
+  .testi blockquote{ margin:10px 0 16px; font-size:1.02rem; }
+  .testi figcaption{ font-family:var(--font-mono); font-size:.78rem; color:var(--text-faint); }
 </style>
 </head>
 <body>
@@ -205,10 +214,28 @@
     </div>
   </section>
 
-  <section id="contact" class="section">
+  <section id="reviews" class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">04 / Reviews</span>
+        <h2 class="section-title">What clients say</h2>
+      </div>
+      <div class="rating reveal">
+        <b>5.0</b>
+        <div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><span>From 3 buyer reviews on <a href="https://fastwork.id/user/joviandro" target="_blank" rel="noopener" style="color:var(--accent)">Fastwork</a></span></div>
+      </div>
+      <div class="testi-grid">
+        <figure class="testi reveal"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote>“Kerja baik dan mantappp”</blockquote><figcaption>alwyzwsp</figcaption></figure>
+        <figure class="testi reveal" style="transition-delay:90ms"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote>“Walau diluar durasi, tapi hasilnya sesuai memuaskan.”</blockquote><figcaption>difandiah</figcaption></figure>
+        <figure class="testi reveal" style="transition-delay:180ms"><div class="stars" aria-label="5 stars">★★★★★</div><blockquote>“Mantap express coding”</blockquote><figcaption>mzhpdotw</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section section-alt">
     <div class="container contact-grid">
       <div class="contact-cta reveal">
-        <span class="eyebrow">04 / Contact</span>
+        <span class="eyebrow">05 / Contact</span>
         <h2 class="section-title">Have a project in mind?</h2>
         <p>Tell me what you need and I will reply with a quote and timeline.</p>
         <div class="btn-row"><a href="https://wa.me/6285882357680" class="btn btn-primary">Chat on WhatsApp</a></div>

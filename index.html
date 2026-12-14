@@ -35,6 +35,11 @@
     background-image:linear-gradient(var(--accent-dim) 1px, transparent 1px), linear-gradient(90deg, var(--accent-dim) 1px, transparent 1px);
     background-size:48px 48px; }
   @keyframes grid-move{ to{ transform:translateY(48px); } }
+  /* collaboration button: teal so it stands apart from the gold primary and grey ghost buttons */
+  .btn-hire{ color:var(--online); background:var(--online-soft); border-color:rgba(69,201,176,.4); }
+  .btn-hire .pulse-dot{ background:var(--online); }
+  .btn-hire:hover{ background:var(--online); color:#06201B; border-color:var(--online); }
+  .btn-hire:hover .pulse-dot{ background:#06201B; }
   #skillList{ display:grid; grid-template-columns:1fr 1fr; }
   #skillList .skill-row:nth-child(odd){ border-right:1px solid var(--border-soft); }
   #skillList .skill-row:nth-last-child(-n+2){ border-bottom:none; }
@@ -90,6 +95,7 @@
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
           </a>
           <a href="#contact" class="btn btn-ghost">Contact Me</a>
+          <a href="client.html" class="btn btn-hire"><span class="pulse-dot"></span>Work With Me</a>
         </div>
       </div>
 
@@ -265,7 +271,7 @@
         <span class="eyebrow">03 / Contact</span>
         <h2 class="section-title">Let's work together</h2>
         <p>Open to backend programming roles and project collaborations.</p>
-        <div class="btn-row"><a href="mailto:joviandro@outlook.com" class="btn btn-primary">Send an Email</a></div>
+        <div class="btn-row"><a href="mailto:joviandro@outlook.com" class="btn btn-primary">Send an Email</a><a href="client.html" class="btn btn-hire"><span class="pulse-dot"></span>Need a Website? →</a></div>
       </div>
       <div class="contact-list reveal">
         <div class="contact-row"><span class="pulse-dot"></span><span class="c-label">EMAIL</span><a class="c-value" href="mailto:joviandro@outlook.com">joviandro@outlook.com</a></div>
