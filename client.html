@@ -18,11 +18,13 @@
   .section-head{ margin-bottom:32px; }
   .thumb-dummy{ height:100%; display:grid; place-items:center; color:var(--accent-dim); }
   .thumb-dummy svg{ width:64px; height:64px; }
-  /* mobile navbar: smaller links, logo hidden, scrolls sideways if still too wide */
+  .hero-logo{ display:none; }
+  /* mobile navbar: smaller logo and links, links scroll sideways if still too wide */
   @media (max-width:640px){
     .navbar .logo{ display:none; }
     .navbar .container{ justify-content:center; }
-    .nav-links{ gap:16px; overflow-x:auto; white-space:nowrap; scrollbar-width:none; }
+    .hero-logo{ display:flex; margin-bottom:14px; }
+    .nav-links{ gap:16px; overflow-x:auto; white-space:nowrap; scrollbar-width:none; min-width:0; }
     .nav-links::-webkit-scrollbar{ display:none; }
     .nav-links a{ font-size:0.72rem; letter-spacing:0.04em; }
   }
@@ -94,6 +96,7 @@
     <canvas id="net" aria-hidden="true"></canvas>
     <div class="container">
       <div class="hero-info">
+        <a href="#home" class="logo hero-logo"><span class="dot"></span>jovianro<span style="color:var(--text-faint)">.dev</span></a>
         <h1 class="hero-name">Websites and web apps that work for your business<span class="accent-text">.</span></h1>
         <div class="hero-role" id="roleText" data-role="Jovianro · Web Developer"></div>
         <div class="hero-meta">
@@ -250,7 +253,11 @@
     }
     if(!still) requestAnimationFrame(draw);
   }
-  addEventListener('resize', function(){ size(); if(still) draw(); });
+  // phones fire resize when the address bar shows/hides on scroll: only rebuild dots if the width changed
+  addEventListener('resize', function(){
+    if(c.offsetWidth!==W) size(); else { H=c.height=c.offsetHeight; W=c.width=c.offsetWidth; }
+    if(still) draw();
+  });
   size(); draw();
 })();
 </script>
