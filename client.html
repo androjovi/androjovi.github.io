@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Development Services · Jovianro</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23090D16'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23E8A33D' text-anchor='middle'%3EJ_%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .project-thumb img{ width:100%; height:100%; object-fit:cover; object-position:top; }
+  .skill-row{ grid-template-columns:16px 1fr; }
+  /* same spacing between every section */
+  .hero{ min-height:auto; padding-bottom:64px; }
+  .section{ padding:64px 0; }
+  .section-head{ margin-bottom:32px; }
+  .thumb-dummy{ height:100%; display:grid; place-items:center; color:var(--accent-dim); }
+  .thumb-dummy svg{ width:64px; height:64px; }
+  /* mobile navbar: smaller links, logo hidden, scrolls sideways if still too wide */
+  @media (max-width:640px){
+    .navbar .logo{ display:none; }
+    .navbar .container{ justify-content:center; }
+    .nav-links{ gap:16px; overflow-x:auto; white-space:nowrap; scrollbar-width:none; }
+    .nav-links::-webkit-scrollbar{ display:none; }
+    .nav-links a{ font-size:0.72rem; letter-spacing:0.04em; }
+  }
+  #skillList{ display:grid; grid-template-columns:1fr 1fr; }
+  #skillList .skill-row:nth-child(odd){ border-right:1px solid var(--border-soft); }
+  #skillList .skill-row:nth-last-child(-n+2){ border-bottom:none; }
+  .timeline{ border-left:2px solid var(--border); }
+  .timeline li{ padding:0 0 28px 24px; position:relative; }
+  .timeline li::before{ content:""; position:absolute; left:-6px; top:6px; width:10px; height:10px; border-radius:2px; background:var(--accent); }
+  .timeline .when{ font-family:var(--font-mono); font-size:0.78rem; color:var(--online); letter-spacing:0.06em; }
+  .timeline .what{ font-family:var(--font-display); font-size:1.1rem; }
+  .svc-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+  @media (max-width:960px){ .svc-grid{ grid-template-columns:1fr 1fr; } }
+  @media (max-width:640px){ .svc-grid{ grid-template-columns:1fr; } }
+  .svc{ background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:22px; }
+  .svc h3{ font-family:var(--font-display); margin:0 0 8px; font-size:1.1rem; }
+  .svc p{ margin:0; color:var(--text-dim); font-size:.92rem; }
+  /* process: horizontal timeline, vertical on small screens */
+  .steps{ display:grid; grid-template-columns:repeat(4,1fr); gap:24px; counter-reset:st; position:relative; }
+  .steps::before{ content:""; position:absolute; top:21px; left:22px; right:22px; height:2px;
+    background:linear-gradient(90deg, var(--accent), var(--online)); opacity:.5; }
+  .steps li{ counter-increment:st; position:relative; }
+  .steps li::before{ content:"0" counter(st); display:grid; place-items:center; width:44px; height:44px; margin-bottom:16px;
+    border-radius:50%; background:var(--bg); border:2px solid var(--accent); color:var(--accent);
+    font-family:var(--font-mono); font-size:.85rem; position:relative; transition:background .3s, color .3s; }
+  .steps li:hover::before{ background:var(--accent); color:#191106; }
+  .steps b{ font-family:var(--font-display); display:block; font-size:1.05rem; margin-bottom:4px; }
+  .steps span{ color:var(--text-dim); font-size:.9rem; }
+  @media (max-width:820px){
+    .steps{ grid-template-columns:1fr; gap:28px; }
+    .steps::before{ top:22px; bottom:22px; left:21px; right:auto; width:2px; height:auto;
+      background:linear-gradient(180deg, var(--accent), var(--online)); }
+    .steps li{ padding-left:64px; }
+    .steps li::before{ position:absolute; left:0; top:-4px; margin:0; }
+  }
+  /* hero: network of moving dots drawn on a canvas */
+  #home{ position:relative; overflow:hidden; isolation:isolate; }
+  #net{ position:absolute; inset:0; width:100%; height:100%; z-index:-1; opacity:.6; }
+  .svc{ position:relative; transition:opacity .7s ease, transform .5s cubic-bezier(.16,1,.3,1), border-color .3s ease; }
+  .svc:hover{ transition-delay:0s !important; }
+  .svc:hover{ transform:translateY(-4px); border-color:var(--accent-dim); }
+  .svc-icon{ width:40px; height:40px; padding:8px; margin-bottom:14px; border-radius:10px;
+    color:var(--accent); background:var(--accent-soft); border:1px solid var(--accent-dim); transition:color .3s, background .3s; }
+  .svc:hover .svc-icon{ color:var(--online); background:var(--online-soft); }
+  @media (max-width:720px){ .navbar{ backdrop-filter:none; -webkit-backdrop-filter:none; background:rgba(9,13,22,.95); } }
+</style>
+</head>
+<body>
+
+<div class="bg-decor"></div>
+<div class="bg-grid"></div>
+
+<nav class="navbar">
+  <div class="container">
+    <a href="#home" class="logo"><span class="dot"></span>jovianro<span style="color:var(--text-faint)">.dev</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home" data-section="home" class="active">Home</a></li>
+      <li><a href="#services" data-section="services">Services</a></li>
+      <li><a href="#projects" data-section="projects">Work</a></li>
+      <li><a href="#contact" data-section="contact">Contact</a></li>
+    </ul>
+    <span class="nav-status"><span class="pulse-dot"></span>TAKING PROJECTS</span>
+  </div>
+</nav>
+
+<main>
+
+  <section id="home" class="hero">
+    <canvas id="net" aria-hidden="true"></canvas>
+    <div class="container">
+      <div class="hero-info">
+        <h1 class="hero-name">Websites and web apps that work for your business<span class="accent-text">.</span></h1>
+        <div class="hero-role" id="roleText" data-role="Jovianro · Web Developer"></div>
+        <div class="hero-meta">
+          <span class="meta-pill">Jakarta, Indonesia</span>
+          <span class="meta-pill">5+ yrs experience</span>
+          <span class="meta-pill status"><span class="pulse-dot" style="background:var(--online)"></span>Available</span>
+        </div>
+        <p class="hero-bio">I build company websites, admin dashboards and web applications, including payment and third-party integrations. My work runs in production for a national logistics company, used by its customers and agents every day.</p>
+        <div class="btn-row">
+          <a href="https://wa.me/6285882357680" class="btn btn-primary">Chat on WhatsApp</a>
+          <a href="#projects" class="btn btn-ghost">See My Work</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="section section-alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">01 / Services</span>
+        <h2 class="section-title">What I can build for you</h2>
+      </div>
+      <div class="svc-grid">
+        <div class="svc reveal" style="transition-delay:0ms"><svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4"/></svg><h3>Company Profile</h3><p>A professional website for your business, with contact forms and WhatsApp buttons, that works well on phones.</p></div>
+        <div class="svc reveal" style="transition-delay:90ms"><svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M9 15l-3-3c1-4 4-8 12-9-1 8-5 11-9 12z"/><circle cx="15" cy="9" r="1.5"/></svg><h3>Landing Page</h3><p>A single page to promote a product or event and turn visitors into customers.</p></div>
+        <div class="svc reveal" style="transition-delay:180ms"><svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><h3>Admin Dashboard</h3><p>A back office to manage data, users, orders and reports in one place.</p></div>
+        <div class="svc reveal" style="transition-delay:270ms"><svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><h3>Custom Web App</h3><p>A system built around your workflow: booking, inventory, bookkeeping and more.</p></div>
+        <div class="svc reveal" style="transition-delay:360ms"><svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg><h3>Payment Integration</h3><p>Accept payments by virtual account or QRIS, confirmed automatically.</p></div>
+        <div class="svc reveal" style="transition-delay:450ms"><svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V2M15 7V2M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/></svg><h3>API &amp; Integrations</h3><p>Connect your website to marketplaces, couriers or other services.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">02 / Process</span>
+        <h2 class="section-title">How we work together</h2>
+      </div>
+      <ol class="steps reveal" style="list-style:none;padding:0;margin:0">
+        <li><b>Discuss</b><span>We talk about your needs, budget and timeline.</span></li>
+        <li><b>Design</b><span>I share the layout for your approval before building.</span></li>
+        <li><b>Build &amp; Revise</b><span>You review progress and request changes.</span></li>
+        <li><b>Launch</b><span>The site goes live and I hand over access and a short guide.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="projects" class="section section-alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">03 / Work</span>
+        <h2 class="section-title">Selected Work</h2>
+      </div>
+      <div class="project-grid">
+        <article class="project-card reveal">
+          <div class="project-thumb"><img loading="lazy" decoding="async" src="img/website.png" alt="Company Website: wahana.com"></div>
+          <div class="project-body">
+            <h3 class="project-title">Company Website: wahana.com</h3>
+            <p class="project-desc">Official website for a national courier company: shipment tracking, rate checker, agent locator, partnership form, admin dashboard and WhatsApp customer service.</p>
+            <div class="project-tags"><span class="tag">PHP</span><span class="tag">CodeIgniter</span><span class="tag">MySQL</span><span class="tag">Responsive</span></div>
+            <a class="project-link" href="https://www.wahana.com" target="_blank" rel="noopener">Visit site →</a>
+          </div>
+        </article>
+        <article class="project-card reveal">
+          <div class="project-thumb"><img loading="lazy" decoding="async" src="img/sahabat-wahana.png" alt="Customer App: Sahabat Wahana"></div>
+          <div class="project-body">
+            <h3 class="project-title">Customer App: Sahabat Wahana</h3>
+            <p class="project-desc">Backend for a mobile app where customers book shipments, pay by virtual account or QRIS, use wallets and vouchers, and get notifications.</p>
+            <div class="project-tags"><span class="tag">API</span><span class="tag">Payments</span><span class="tag">Mobile</span></div>
+          </div>
+        </article>
+        <article class="project-card reveal">
+          <div class="project-thumb"><img loading="lazy" decoding="async" src="img/dashboard-agen.png" alt="Agent Dashboard"></div>
+          <div class="project-body">
+            <h3 class="project-title">Agent Dashboard</h3>
+            <p class="project-desc">Web dashboard where agents create shipments, check their balance in real time, see sales charts and top up.</p>
+            <div class="project-tags"><span class="tag">Dashboard</span><span class="tag">Charts</span><span class="tag">Payments</span></div>
+          </div>
+        </article>
+        <article class="project-card reveal">
+          <div class="project-thumb"><img loading="lazy" decoding="async" src="img/payment.png" alt="Online Payment Integration"></div>
+          <div class="project-body">
+            <h3 class="project-title">Online Payment Integration</h3>
+            <p class="project-desc">Automatic top-ups through BCA, Mandiri, BRI and BNI virtual accounts, no manual confirmation needed.</p>
+            <div class="project-tags"><span class="tag">Payment Gateway</span><span class="tag">Virtual Account</span></div>
+          </div>
+        </article>
+        <article class="project-card reveal">
+          <div class="project-thumb"><div class="thumb-dummy" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg></div></div>
+          <div class="project-body">
+            <h3 class="project-title">Keuangan: Cash Book App</h3>
+            <p class="project-desc">Multi-user web app for recording income and expenses and reviewing budgets.</p>
+            <div class="project-tags"><span class="tag">Go</span><span class="tag">Vue</span><span class="tag">DaisyUI</span></div>
+          </div>
+        </article>
+        <article class="project-card reveal">
+          <div class="project-thumb"><div class="thumb-dummy" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg></div></div>
+          <div class="project-body">
+            <h3 class="project-title">Freelance Project (Fastwork)</h3>
+            <p class="project-desc"><!-- EDIT: replace with a real freelance website: name, short description, screenshot in img/ and link -->Placeholder: add a website you built for a Fastwork client.</p>
+            <div class="project-tags"><span class="tag">Website</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="container contact-grid">
+      <div class="contact-cta reveal">
+        <span class="eyebrow">04 / Contact</span>
+        <h2 class="section-title">Have a project in mind?</h2>
+        <p>Tell me what you need and I will reply with a quote and timeline.</p>
+        <div class="btn-row"><a href="https://wa.me/6285882357680" class="btn btn-primary">Chat on WhatsApp</a></div>
+      </div>
+      <div class="contact-list reveal">
+        <div class="contact-row"><span class="pulse-dot"></span><span class="c-label">WHATSAPP</span><a class="c-value" href="https://wa.me/6285882357680">+62 858-8235-7680</a></div>
+        <div class="contact-row"><span class="pulse-dot"></span><span class="c-label">EMAIL</span><a class="c-value" href="mailto:joviandro@outlook.com">joviandro@outlook.com</a></div>
+        <div class="contact-row"><span class="pulse-dot"></span><span class="c-label">GITHUB</span><a class="c-value" href="https://github.com/androjovi">github.com/androjovi</a></div>
+        <div class="contact-row"><span class="pulse-dot"></span><span class="c-label">LINKEDIN</span><a class="c-value" href="https://linkedin.com/in/jovianronm">linkedin.com/in/jovianronm</a></div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <p>© <span id="year"></span> Jovianro</p>
+    <p><a href="#home">Back to top ↑</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var c=document.getElementById('net'), x=c.getContext('2d'), pts=[], W, H, run=false, raf=0, t;
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var MAX=130, MAX2=MAX*MAX;
+  function size(){
+    W=c.width=c.offsetWidth; H=c.height=c.offsetHeight;
+    // fewer dots on small screens: links are O(n^2)
+    var n=Math.min(W<640?28:70, Math.round(W*H/18000)); pts=[];
+    for(var i=0;i<n;i++) pts.push({x:Math.random()*W, y:Math.random()*H, vx:(Math.random()-.5)*.4, vy:(Math.random()-.5)*.4});
+  }
+  function draw(){
+    x.clearRect(0,0,W,H);
+    x.lineWidth=1; x.strokeStyle='#45C9B0';
+    for(var i=0;i<pts.length;i++){
+      var p=pts[i];
+      if(!still){ p.x+=p.vx; p.y+=p.vy; if(p.x<0||p.x>W) p.vx*=-1; if(p.y<0||p.y>H) p.vy*=-1; }
+      for(var j=i+1;j<pts.length;j++){
+        var q=pts[j], dx=p.x-q.x, dy=p.y-q.y, d2=dx*dx+dy*dy;
+        if(d2<MAX2){ x.globalAlpha=(1-Math.sqrt(d2)/MAX)*.5; x.beginPath(); x.moveTo(p.x,p.y); x.lineTo(q.x,q.y); x.stroke(); }
+      }
+    }
+    x.globalAlpha=.9; x.fillStyle='#E8A33D';
+    for(var k=0;k<pts.length;k++){ x.fillRect(pts[k].x-1.5, pts[k].y-1.5, 3, 3); }
+    if(run && !still) raf=requestAnimationFrame(draw);
+  }
+  function start(){ if(!run){ run=true; draw(); } }
+  function stop(){ run=false; cancelAnimationFrame(raf); }
+  // only animate while the hero is on screen and the tab is visible
+  new IntersectionObserver(function(e){ e[0].isIntersecting && !document.hidden ? start() : stop(); }).observe(c);
+  document.addEventListener('visibilitychange', function(){ document.hidden ? stop() : start(); });
+  addEventListener('resize', function(){ clearTimeout(t); t=setTimeout(function(){ size(); if(!run) draw(); }, 200); });
+  size(); draw();
+})();
+</script>
+<script src="script.js"></script>
+</body>
+</html>
