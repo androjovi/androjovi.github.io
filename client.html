@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Web Development Services · Jovianro</title>
+<meta name="description" content="Company websites, landing pages, admin dashboards and web apps with payment integration. Chat on WhatsApp for a quote.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://androjovi.github.io/client.html">
+<meta property="og:title" content="Web Development Services · Jovianro">
+<meta property="og:description" content="Company websites, landing pages, admin dashboards and web apps with payment integration.">
+<meta property="og:image" content="https://androjovi.github.io/img/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23090D16'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='16' font-weight='700' fill='%23E8A33D' text-anchor='middle'%3EJ_%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -95,6 +102,18 @@
   .btn-nudge:hover{ animation:none; }
   @keyframes nudge{ 0%,88%,100%{ transform:none; } 90%{ transform:rotate(-3deg); } 92%{ transform:rotate(3deg); } 94%{ transform:rotate(-2deg); } 96%{ transform:rotate(2deg); } }
   @media (prefers-reduced-motion: reduce){ .btn-nudge{ animation:none; } }
+  .faq{ max-width:760px; }
+  .faq details{ border-bottom:1px solid var(--border); }
+  .faq summary{ cursor:pointer; list-style:none; padding:18px 0; font-weight:600; display:flex; justify-content:space-between; gap:16px; }
+  .faq summary::-webkit-details-marker{ display:none; }
+  .faq summary::after{ content:"+"; color:var(--accent); font-family:var(--font-mono); transition:transform .25s; }
+  .faq details[open] summary::after{ transform:rotate(45deg); }
+  .faq p{ margin:0 0 18px; color:var(--text-dim); }
+  .lang-btn{ font-family:var(--font-mono); font-size:.75rem; letter-spacing:.08em; color:var(--text-dim); background:none;
+    border:1px solid var(--border); border-radius:999px; padding:6px 12px; cursor:pointer; }
+  .nav-right{ display:flex; align-items:center; gap:12px; }
+  @media (max-width:820px){ .nav-right{ margin-left:16px; } }
+  .lang-btn:hover{ color:var(--accent); border-color:var(--accent); }
   /* floating WhatsApp button, phones only */
   .wa-float{ display:none; }
   @media (max-width:820px){
@@ -115,12 +134,15 @@
   <div class="container">
     <a href="#home" class="logo"><span class="dot"></span>jovianro<span style="color:var(--text-faint)">.dev</span></a>
     <ul class="nav-links" id="navLinks">
-      <li><a href="#home" data-section="home" class="active">Home</a></li>
-      <li><a href="#services" data-section="services">Services</a></li>
-      <li><a href="#projects" data-section="projects">Work</a></li>
-      <li><a href="#contact" data-section="contact">Contact</a></li>
+      <li><a href="#home" data-section="home" class="active" data-id="Beranda">Home</a></li>
+      <li><a href="#services" data-section="services" data-id="Layanan">Services</a></li>
+      <li><a href="#projects" data-section="projects" data-id="Karya">Work</a></li>
+      <li><a href="#contact" data-section="contact" data-id="Kontak">Contact</a></li>
     </ul>
-    <span class="nav-status"><span class="pulse-dot"></span>TAKING PROJECTS</span>
+    <div class="nav-right">
+      <button class="lang-btn" id="langBtn" type="button" aria-label="Ganti ke Bahasa Indonesia">ID</button>
+      <span class="nav-status" data-id="MENERIMA PROYEK"><span class="pulse-dot"></span>TAKING PROJECTS</span>
+    </div>
   </div>
 </nav>
 
@@ -131,17 +153,17 @@
     <div class="container">
       <div class="hero-info">
         <a href="#home" class="logo hero-logo"><span class="dot"></span>jovianro<span style="color:var(--text-faint)">.dev</span></a>
-        <h1 class="hero-name">Websites and web apps that work for your business<span class="accent-text">.</span></h1>
+        <h1 class="hero-name" data-id="Website dan aplikasi web yang bekerja untuk bisnis Anda">Websites and web apps that work for your business<span class="accent-text">.</span></h1>
         <div class="hero-role" id="roleText" data-role="Jovianro · Web Developer"></div>
         <div class="hero-meta">
           <span class="meta-pill">Jakarta, Indonesia</span>
-          <span class="meta-pill">5+ yrs experience</span>
-          <span class="meta-pill status"><span class="pulse-dot" style="background:var(--online)"></span>Available</span>
+          <span class="meta-pill" data-id="5+ thn pengalaman">5+ yrs experience</span>
+          <span class="meta-pill status" data-id="Tersedia"><span class="pulse-dot" style="background:var(--online)"></span>Available</span>
         </div>
-        <p class="hero-bio">I build company websites, admin dashboards and web applications, including payment and third-party integrations. My work runs in production for a national logistics company, used by its customers and agents every day.</p>
+        <p class="hero-bio" data-id="Saya membuat website perusahaan, dashboard admin, dan aplikasi web, termasuk integrasi pembayaran dan layanan pihak ketiga. Hasil kerja saya dipakai setiap hari oleh pelanggan dan agen sebuah perusahaan logistik nasional.">I build company websites, admin dashboards and web applications, including payment and third-party integrations. My work runs in production for a national logistics company, used by its customers and agents every day.</p>
         <div class="btn-row">
-          <a href="https://wa.me/6285882357680" class="btn btn-primary">Chat on WhatsApp</a>
-          <a href="#projects" class="btn btn-ghost">See My Work</a>
+          <a href="https://wa.me/6285882357680" class="btn btn-primary" data-id="Chat via WhatsApp">Chat on WhatsApp</a>
+          <a href="#projects" class="btn btn-ghost" data-id="Lihat Karya Saya">See My Work</a>
         </div>
       </div>
     </div>
@@ -150,16 +172,16 @@
   <section id="services" class="section section-alt">
     <div class="container">
       <div class="section-head reveal">
-        <span class="eyebrow">01 / Services</span>
-        <h2 class="section-title">What I can build for you</h2>
+        <span class="eyebrow" data-id="01 / Layanan">01 / Services</span>
+        <h2 class="section-title" data-id="Apa yang bisa saya buatkan">What I can build for you</h2>
       </div>
       <div class="svc-grid">
-        <div class="svc reveal" style="transition-delay:0ms"><svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4"/></svg><h3>Company Profile</h3><p>A professional website for your business, with contact forms and WhatsApp buttons, that works well on phones.</p></div>
-        <div class="svc reveal" style="transition-delay:90ms"><svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M9 15l-3-3c1-4 4-8 12-9-1 8-5 11-9 12z"/><circle cx="15" cy="9" r="1.5"/></svg><h3>Landing Page</h3><p>A single page to promote a product or event and turn visitors into customers.</p></div>
-        <div class="svc reveal" style="transition-delay:180ms"><svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><h3>Admin Dashboard</h3><p>A back office to manage data, users, orders and reports in one place.</p></div>
-        <div class="svc reveal" style="transition-delay:270ms"><svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><h3>Custom Web App</h3><p>A system built around your workflow: booking, inventory, bookkeeping and more.</p></div>
-        <div class="svc reveal" style="transition-delay:360ms"><svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg><h3>Payment Integration</h3><p>Accept payments by virtual account or QRIS, confirmed automatically.</p></div>
-        <div class="svc reveal" style="transition-delay:450ms"><svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V2M15 7V2M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/></svg><h3>API &amp; Integrations</h3><p>Connect your website to marketplaces, couriers or other services.</p></div>
+        <div class="svc reveal" style="transition-delay:0ms"><svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h1M14 9h1M9 13h1M14 13h1M10 21v-4h4v4"/></svg><h3 data-id="Company Profile">Company Profile</h3><p data-id="Website profesional untuk bisnis Anda, lengkap dengan form kontak dan tombol WhatsApp, nyaman dibuka di HP.">A professional website for your business, with contact forms and WhatsApp buttons, that works well on phones.</p></div>
+        <div class="svc reveal" style="transition-delay:90ms"><svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M9 15l-3-3c1-4 4-8 12-9-1 8-5 11-9 12z"/><circle cx="15" cy="9" r="1.5"/></svg><h3>Landing Page</h3><p data-id="Satu halaman untuk promosi produk atau acara dan mengubah pengunjung jadi pelanggan.">A single page to promote a product or event and turn visitors into customers.</p></div>
+        <div class="svc reveal" style="transition-delay:180ms"><svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg><h3>Admin Dashboard</h3><p data-id="Panel admin untuk mengelola data, pengguna, pesanan, dan laporan di satu tempat.">A back office to manage data, users, orders and reports in one place.</p></div>
+        <div class="svc reveal" style="transition-delay:270ms"><svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></svg><h3 data-id="Aplikasi Web Custom">Custom Web App</h3><p data-id="Sistem yang dibuat sesuai alur kerja Anda: booking, stok, pembukuan, dan lainnya.">A system built around your workflow: booking, inventory, bookkeeping and more.</p></div>
+        <div class="svc reveal" style="transition-delay:360ms"><svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg><h3 data-id="Integrasi Pembayaran">Payment Integration</h3><p data-id="Terima pembayaran via virtual account atau QRIS, terkonfirmasi otomatis.">Accept payments by virtual account or QRIS, confirmed automatically.</p></div>
+        <div class="svc reveal" style="transition-delay:450ms"><svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7V2M15 7V2M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/></svg><h3 data-id="API &amp; Integrasi">API &amp; Integrations</h3><p data-id="Hubungkan website Anda ke marketplace, kurir, atau layanan lain.">Connect your website to marketplaces, couriers or other services.</p></div>
       </div>
     </div>
   </section>
@@ -167,14 +189,14 @@
   <section class="section section-glow">
     <div class="container">
       <div class="section-head reveal">
-        <span class="eyebrow">02 / Process</span>
-        <h2 class="section-title">How we work together</h2>
+        <span class="eyebrow" data-id="02 / Proses">02 / Process</span>
+        <h2 class="section-title" data-id="Cara kita bekerja sama">How we work together</h2>
       </div>
       <ol class="steps reveal" style="list-style:none;padding:0;margin:0">
-        <li><b>Discuss</b><span>We talk about your needs, budget and timeline.</span></li>
-        <li><b>Design</b><span>I share the layout for your approval before building.</span></li>
-        <li><b>Build &amp; Revise</b><span>You review progress and request changes.</span></li>
-        <li><b>Launch</b><span>The site goes live and I hand over access and a short guide.</span></li>
+        <li><b data-id="Diskusi">Discuss</b><span data-id="Kita bahas kebutuhan, budget, dan timeline Anda.">We talk about your needs, budget and timeline.</span></li>
+        <li><b>Design</b><span data-id="Saya kirim rancangan tampilan untuk Anda setujui sebelum dikerjakan.">I share the layout for your approval before building.</span></li>
+        <li><b data-id="Kerjakan &amp; Revisi">Build &amp; Revise</b><span data-id="Anda cek progres dan minta perubahan.">You review progress and request changes.</span></li>
+        <li><b>Launch</b><span data-id="Website online, lalu saya serahkan akses dan panduan singkat.">The site goes live and I hand over access and a short guide.</span></li>
       </ol>
     </div>
   </section>
@@ -182,56 +204,56 @@
   <section id="projects" class="section">
     <div class="container">
       <div class="section-head reveal">
-        <span class="eyebrow">03 / Work</span>
-        <h2 class="section-title">Selected Work</h2>
+        <span class="eyebrow" data-id="03 / Karya">03 / Work</span>
+        <h2 class="section-title" data-id="Karya Pilihan">Selected Work</h2>
       </div>
       <div class="project-grid">
         <article class="project-card reveal">
           <div class="project-thumb"><img loading="lazy" decoding="async" src="img/website.png" alt="Company Website: wahana.com"></div>
           <div class="project-body">
-            <h3 class="project-title">Company Website: wahana.com</h3>
-            <p class="project-desc">Official website for a national courier company: shipment tracking, rate checker, agent locator, partnership form, admin dashboard and WhatsApp customer service.</p>
+            <h3 class="project-title" data-id="Website Perusahaan: wahana.com">Company Website: wahana.com</h3>
+            <p class="project-desc" data-id="Website resmi perusahaan kurir nasional: lacak kiriman, cek ongkir, cari agen, form kemitraan, dashboard admin, dan layanan pelanggan via WhatsApp.">Official website for a national courier company: shipment tracking, rate checker, agent locator, partnership form, admin dashboard and WhatsApp customer service.</p>
             <div class="project-tags"><span class="tag">PHP</span><span class="tag">CodeIgniter</span><span class="tag">MySQL</span><span class="tag">Responsive</span></div>
-            <a class="project-link" href="https://www.wahana.com" target="_blank" rel="noopener">Visit site →</a>
+            <a class="project-link" href="https://www.wahana.com" target="_blank" rel="noopener" data-id="Kunjungi situs →">Visit site →</a>
           </div>
         </article>
         <article class="project-card reveal">
           <div class="project-thumb"><img loading="lazy" decoding="async" src="img/sahabat-wahana.png" alt="Customer App: Sahabat Wahana"></div>
           <div class="project-body">
-            <h3 class="project-title">Customer App: Sahabat Wahana</h3>
-            <p class="project-desc">Backend for a mobile app where customers book shipments, pay by virtual account or QRIS, use wallets and vouchers, and get notifications.</p>
+            <h3 class="project-title" data-id="Aplikasi Pelanggan: Sahabat Wahana">Customer App: Sahabat Wahana</h3>
+            <p class="project-desc" data-id="Backend aplikasi mobile tempat pelanggan memesan kiriman, bayar via virtual account atau QRIS, memakai saldo dan voucher, serta menerima notifikasi.">Backend for a mobile app where customers book shipments, pay by virtual account or QRIS, use wallets and vouchers, and get notifications.</p>
             <div class="project-tags"><span class="tag">API</span><span class="tag">Payments</span><span class="tag">Mobile</span></div>
           </div>
         </article>
         <article class="project-card reveal">
           <div class="project-thumb"><img loading="lazy" decoding="async" src="img/dashboard-agen.png" alt="Agent Dashboard"></div>
           <div class="project-body">
-            <h3 class="project-title">Agent Dashboard</h3>
-            <p class="project-desc">Web dashboard where agents create shipments, check their balance in real time, see sales charts and top up.</p>
+            <h3 class="project-title" data-id="Dashboard Agen">Agent Dashboard</h3>
+            <p class="project-desc" data-id="Dashboard web tempat agen membuat kiriman, cek saldo secara real time, melihat grafik penjualan, dan top up.">Web dashboard where agents create shipments, check their balance in real time, see sales charts and top up.</p>
             <div class="project-tags"><span class="tag">Dashboard</span><span class="tag">Charts</span><span class="tag">Payments</span></div>
           </div>
         </article>
         <article class="project-card reveal">
           <div class="project-thumb"><img loading="lazy" decoding="async" src="img/payment.png" alt="Online Payment Integration"></div>
           <div class="project-body">
-            <h3 class="project-title">Online Payment Integration</h3>
-            <p class="project-desc">Automatic top-ups through BCA, Mandiri, BRI and BNI virtual accounts, no manual confirmation needed.</p>
+            <h3 class="project-title" data-id="Integrasi Pembayaran Online">Online Payment Integration</h3>
+            <p class="project-desc" data-id="Top up otomatis lewat virtual account BCA, Mandiri, BRI, dan BNI, tanpa konfirmasi manual.">Automatic top-ups through BCA, Mandiri, BRI and BNI virtual accounts, no manual confirmation needed.</p>
             <div class="project-tags"><span class="tag">Payment Gateway</span><span class="tag">Virtual Account</span></div>
           </div>
         </article>
         <article class="project-card reveal">
           <div class="project-thumb"><div class="thumb-dummy" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg></div></div>
           <div class="project-body">
-            <h3 class="project-title">Keuangan: Cash Book App</h3>
-            <p class="project-desc">Multi-user web app for recording income and expenses and reviewing budgets.</p>
+            <h3 class="project-title" data-id="Keuangan: Aplikasi Buku Kas">Keuangan: Cash Book App</h3>
+            <p class="project-desc" data-id="Aplikasi web multi-user untuk mencatat pemasukan dan pengeluaran serta memantau anggaran.">Multi-user web app for recording income and expenses and reviewing budgets.</p>
             <div class="project-tags"><span class="tag">Go</span><span class="tag">Vue</span><span class="tag">DaisyUI</span></div>
           </div>
         </article>
         <article class="project-card reveal">
           <div class="project-thumb"><div class="thumb-dummy" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3M13.5 6l-3 12"/></svg></div></div>
           <div class="project-body">
-            <h3 class="project-title">Freelance Project (Fastwork)</h3>
-            <p class="project-desc"><!-- EDIT: replace with a real freelance website: name, short description, screenshot in img/ and link -->Placeholder: add a website you built for a Fastwork client.</p>
+            <h3 class="project-title" data-id="Proyek Freelance (Fastwork)">Freelance Project (Fastwork)</h3>
+            <p class="project-desc" data-id="Placeholder: tambahkan website yang kamu buat untuk klien Fastwork."><!-- EDIT: replace with a real freelance website: name, short description, screenshot in img/ and link -->Placeholder: add a website you built for a Fastwork client.</p>
             <div class="project-tags"><span class="tag">Website</span></div>
           </div>
         </article>
@@ -242,12 +264,12 @@
   <section id="reviews" class="section section-alt">
     <div class="container">
       <div class="section-head reveal">
-        <span class="eyebrow">04 / Reviews</span>
-        <h2 class="section-title">What clients say</h2>
+        <span class="eyebrow" data-id="04 / Ulasan">04 / Reviews</span>
+        <h2 class="section-title" data-id="Kata klien">What clients say</h2>
       </div>
       <div class="rating reveal">
         <b id="ratingNum">5.0</b>
-        <div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><span>Reviews on <a href="https://fastwork.id/user/joviandro" target="_blank" rel="noopener" style="color:var(--accent)">Fastwork</a></span></div>
+        <div><div class="stars" aria-label="5 out of 5 stars">★★★★★</div><span data-id="Ulasan di ">Reviews on <a href="https://fastwork.id/user/joviandro" target="_blank" rel="noopener" style="color:var(--accent)">Fastwork</a></span></div>
       </div>
       <div class="testi-marquee reveal">
         <div class="testi-track">
@@ -266,10 +288,10 @@
   <section id="contact" class="section">
     <div class="container contact-grid">
       <div class="contact-cta reveal">
-        <span class="eyebrow">05 / Contact</span>
-        <h2 class="section-title">Have a project in mind?</h2>
-        <p>Tell me what you need and I will reply with a quote and timeline.</p>
-        <div class="btn-row"><a href="https://wa.me/6285882357680" class="btn btn-primary btn-nudge">Chat on WhatsApp</a></div>
+        <span class="eyebrow" data-id="05 / Kontak">05 / Contact</span>
+        <h2 class="section-title" data-id="Punya rencana proyek?">Have a project in mind?</h2>
+        <p data-id="Ceritakan kebutuhan Anda, saya balas dengan penawaran harga dan timeline.">Tell me what you need and I will reply with a quote and timeline.</p>
+        <div class="btn-row"><a href="https://wa.me/6285882357680" class="btn btn-primary btn-nudge" data-id="Chat via WhatsApp">Chat on WhatsApp</a></div>
       </div>
       <div class="contact-list reveal">
         <div class="contact-row"><span class="pulse-dot"></span><span class="c-label">WHATSAPP</span><a class="c-value" href="https://wa.me/6285882357680">+62 858-8235-7680</a></div>
@@ -280,12 +302,29 @@
     </div>
   </section>
 
+  <section id="faq" class="section section-alt">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">06 / FAQ</span>
+        <h2 class="section-title" data-id="Pertanyaan umum">Common questions</h2>
+      </div>
+      <!-- EDIT: check every answer matches how you actually work -->
+      <div class="faq reveal">
+        <details><summary data-id="Berapa lama pengerjaannya?">How long does a project take?</summary><p data-id="Landing page atau company profile biasanya 1–2 minggu. Dashboard dan aplikasi custom tergantung fiturnya; timeline dikirim bersama penawaran harga.">A landing page or company profile usually takes 1–2 weeks. Dashboards and custom web apps depend on the features; you get a timeline with the quote.</p></details>
+        <details><summary data-id="Apakah termasuk domain dan hosting?">Are domain and hosting included?</summary><p data-id="Saya bisa siapkan domain dan hosting, atau pasang di yang sudah Anda punya. Biayanya terpisah sesuai harga penyedia.">I can set up the domain and hosting for you, or deploy to the ones you already have. Their cost is billed separately at the provider's price.</p></details>
+        <details><summary data-id="Berapa kali revisi?">How many revisions do I get?</summary><p data-id="Revisi selama pengerjaan sudah termasuk sampai lingkup yang disepakati selesai. Fitur baru di luar lingkup dihitung terpisah.">Revisions during development are included until the agreed scope is done. New features outside the scope are quoted separately.</p></details>
+        <details><summary data-id="Bagaimana cara bayarnya?">How do I pay?</summary><p data-id="Lewat Fastwork, atau transfer bank dua tahap: DP di awal dan pelunasan saat website selesai.">Through Fastwork, or by bank transfer in two parts: a down payment to start and the rest when the site is finished.</p></details>
+        <details><summary data-id="Ada maintenance setelah online?">Do you offer maintenance after launch?</summary><p data-id="Ada. Perbaikan bug setelah online gratis, dan update atau pemantauan rutin bisa diatur bulanan.">Yes. Bug fixes right after launch are free, and ongoing updates or monitoring can be arranged monthly.</p></details>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
   <div class="container">
     <p>© <span id="year"></span> Jovianro</p>
-    <p><a href="#home">Back to top ↑</a></p>
+    <p><a href="#home" data-id="Kembali ke atas ↑">Back to top ↑</a></p>
   </div>
 </footer>
 
@@ -338,6 +377,28 @@
 console.log('%cStop!','color:#e8a33d;font-size:48px;font-weight:bold');
 console.log('%cThis is a browser feature for developers. If someone told you to paste something here, it is a scam and can give them access to your accounts.','font-size:15px');
 console.log('%cWant a site like this? https://wa.me/6285882357680','font-size:13px;color:#45c9b0');
+</script>
+<script>
+// EN/ID switch: Indonesian text lives in data-id; English is kept in data-en on first switch
+(function(){
+  var btn=document.getElementById('langBtn'), titles={en:document.title, id:'Jasa Pembuatan Website · Jovianro'};
+  function textNode(el){ for(var n=el.firstChild;n;n=n.nextSibling) if(n.nodeType===3&&n.nodeValue.trim()) return n; }
+  function set(lang){
+    document.querySelectorAll('[data-id]').forEach(function(el){
+      var t=textNode(el); if(!t) return;
+      if(!el.hasAttribute('data-en')) el.setAttribute('data-en',t.nodeValue);
+      t.nodeValue=el.getAttribute(lang==='id'?'data-id':'data-en');
+    });
+    document.documentElement.lang=lang; document.title=titles[lang];
+    btn.textContent=lang==='id'?'EN':'ID';
+    btn.setAttribute('aria-label',lang==='id'?'Switch to English':'Ganti ke Bahasa Indonesia');
+    try{ localStorage.setItem('lang',lang); }catch(e){}
+  }
+  var saved; try{ saved=localStorage.getItem('lang'); }catch(e){}
+  var lang=saved||(/^id/i.test(navigator.language)?'id':'en');
+  if(lang==='id') set('id');
+  btn.addEventListener('click',function(){ set(document.documentElement.lang==='id'?'en':'id'); });
+})();
 </script>
 <script src="script.js"></script>
 </body>
