@@ -46,11 +46,6 @@
       radial-gradient(ellipse 60% 80% at 100% 100%, rgba(69,201,176,.07), transparent 60%),
       var(--bg-alt);
     border-top:1px solid var(--border-soft); border-bottom:1px solid var(--border-soft); }
-  .stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:32px; max-width:560px; }
-  @media (max-width:640px){ .stats{ grid-template-columns:repeat(2,1fr); } }
-  .stat{ border-left:2px solid var(--accent); padding:2px 0 2px 12px; }
-  .stat b{ display:block; font-family:var(--font-display); font-size:1.6rem; line-height:1.1; }
-  .stat span{ font-family:var(--font-mono); font-size:.7rem; color:var(--text-dim); letter-spacing:.04em; }
   #skillList{ display:grid; grid-template-columns:1fr 1fr; }
   #skillList .skill-row:nth-child(odd){ border-right:1px solid var(--border-soft); }
   #skillList .skill-row:nth-last-child(-n+2){ border-bottom:none; }
@@ -107,12 +102,6 @@
           </a>
           <a href="#contact" class="btn btn-ghost">Contact Me</a>
           <a href="client.html" class="btn btn-hire"><span class="pulse-dot"></span>Work With Me</a>
-        </div>
-        <div class="stats">
-          <div class="stat"><b data-count="200" data-suffix="M+">200M+</b><span>records indexed</span></div>
-          <div class="stat"><b data-count="10" data-suffix="K+">10K+</b><span>report requests / day</span></div>
-          <div class="stat"><b data-count="5" data-suffix="+">5+</b><span>years experience</span></div>
-          <div class="stat"><b data-count="14" data-suffix="">14</b><span>projects</span></div>
         </div>
       </div>
 
@@ -308,21 +297,6 @@
   </div>
 </footer>
 
-<script>
-// count the stats up from 0 once they are on screen
-(function(){
-  var els=document.querySelectorAll('[data-count]');
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  els.forEach(function(el){ el.textContent='0'+el.dataset.suffix; });
-  var io=new IntersectionObserver(function(es){ es.forEach(function(e){
-    if(!e.isIntersecting) return; io.unobserve(e.target);
-    var el=e.target, end=+el.dataset.count, t0=performance.now();
-    (function step(t){ var k=Math.min(1,(t-t0)/1400), v=Math.round(end*(1-Math.pow(1-k,3)));
-      el.textContent=v+el.dataset.suffix; if(k<1) requestAnimationFrame(step); })(t0);
-  }); },{threshold:.6});
-  els.forEach(function(el){ io.observe(el); });
-})();
-</script>
 <script src="script.js"></script>
 </body>
 </html>
