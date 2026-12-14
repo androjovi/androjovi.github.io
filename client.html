@@ -79,6 +79,12 @@
   .testi{ background:var(--panel); border:1px solid var(--border); border-radius:var(--radius); padding:22px; margin:0; }
   .testi blockquote{ margin:10px 0 16px; font-size:1.02rem; }
   .testi figcaption{ font-family:var(--font-mono); font-size:.78rem; color:var(--text-faint); }
+  /* soft gradient background for some sections so they don't all look the same */
+  .section-glow{ background:
+      radial-gradient(ellipse 60% 80% at 0% 0%, rgba(232,163,61,.08), transparent 60%),
+      radial-gradient(ellipse 60% 80% at 100% 100%, rgba(69,201,176,.07), transparent 60%),
+      var(--bg-alt);
+    border-top:1px solid var(--border-soft); border-bottom:1px solid var(--border-soft); }
 </style>
 </head>
 <body>
@@ -139,7 +145,7 @@
     </div>
   </section>
 
-  <section class="section">
+  <section class="section section-glow">
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow">02 / Process</span>
